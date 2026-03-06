@@ -1,0 +1,13 @@
+{
+  "name": "async-course-plazi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Colombia Data Explorer app for async/await course",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
