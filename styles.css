@@ -261,10 +261,26 @@ body {
 }
 
 .card-desc {
-  margin: 0.6rem 0;
+  margin: 0.6rem 0 0.25rem;
   color: var(--muted);
   line-height: 1.4;
   min-height: 3.5rem;
+}
+
+.btn-read-more {
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 0.5rem;
+}
+
+.btn-read-more:hover {
+  text-decoration: underline;
 }
 
 .card-meta {

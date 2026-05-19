@@ -41,7 +41,23 @@ export function renderDepartments(elements, departments) {
     const clone = elements.cardTemplate.content.cloneNode(true);
     clone.querySelector(".card-title").textContent = dep.name;
     clone.querySelector(".chip").textContent = `#${index + 1}`;
-    clone.querySelector(".card-desc").textContent = dep.description;
+
+    const descEl = clone.querySelector(".card-desc");
+    const readMoreBtn = clone.querySelector(".btn-read-more");
+    const isTruncated = dep.fullDescription && dep.fullDescription !== dep.description;
+
+    descEl.textContent = dep.description;
+
+    if (isTruncated) {
+      readMoreBtn.hidden = false;
+      let expanded = false;
+      readMoreBtn.addEventListener("click", () => {
+        expanded = !expanded;
+        descEl.textContent = expanded ? dep.fullDescription : dep.description;
+        readMoreBtn.textContent = expanded ? "Leer menos" : "Leer más";
+      });
+    }
+
     clone.querySelector('[data-field="capital"]').textContent = dep.capital;
     clone.querySelector('[data-field="population"]').textContent = formatNumber(dep.population);
     clone.querySelector('[data-field="municipalities"]').textContent = formatNumber(dep.municipalities);
